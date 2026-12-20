@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مخبز الدهشان في مصر | Al Dahshan Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="brand">
+        <div class="logo-badge">
+          <!-- يمكنك استبدال هذا الجزء بصورة الشعار: <img src="logo.png" alt="مخبز الدهشان"> -->
+          <svg viewBox="0 0 64 64" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M20 26c-4 0-7-3-7-7s3-7 7-7c1-4 5-7 10-7s9 3 10 7c4 0 7 3 7 7s-3 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 26v9c0 1.5 1.5 3 3 3h16c1.5 0 3-1.5 3-3v-9" stroke-linecap="round"/>
+            <path d="M12 48c10-6 30-6 40 0" stroke-linecap="round"/>
+            <circle cx="32" cy="52" r="2.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-ar">مخبز الدهشان</span>
+          <span class="brand-en">Al Dahshan Bakery</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">الرئيسية</a>
+        <a href="#features">مميزاتنا</a>
+        <a href="#products">المنتجات</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="سلة الطلبات">
+          <span>🛒</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي Hero -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="hero-badge">✦ مفتوح دائماً 24/7 — جسر السويس، القاهرة</span>
+      <h1>أصالة الطعم الذهبي في<br /><span>مخبز الدهشان في مصر</span></h1>
+      <p>
+        متخصصون في إنتاج أجود أنواع <strong>القرشلة، الكعك، المعمول، والبيتي فور</strong>
+        بوصفاتنا الفاخرة وجودة لا تُضاهى. اطلب الآن واستمتع بخدمة التوصيل السريع حتى باب بيتك.
+      </p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-gold">تصفح المنتجات</a>
+        <a href="https://wa.me/201080425729?text=مرحباً%20مخبز%20الدهشان،%20أرغب%20في%20الاستفسار%20عن%20الطلبات" target="_blank" class="btn btn-outline">اطلب عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المميزات -->
+  <section id="features" class="features section">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">لماذا مخبز الدهشان؟</span>
+        <h2>جودة نعتز بها منذ البداية</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🥐</div>
+          <h3>تخصص وجودة فاخرة</h3>
+          <p>أجود أنواع القرشلة، الكعك، المعمول، والبيتي فور تُحضّر يومياً طازجة بأفضل الخامات.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🕒</div>
+          <h3>مفتوح دائماً</h3>
+          <p>نستقبل طلباتكم طوال اليوم على مدار الساعة لتلبية احتياجاتكم في أي وقت.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3>حجز أونلاين وتوصيل</h3>
+          <p>خدمة الحجز عبر الإنترنت والتوصيل السريع في جسر السويس ومختلف مناطق القاهرة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المنتجات -->
+  <section id="products" class="products section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">قائمة مخبوزاتنا</span>
+        <h2>اختر ما يليق بمائدتك</h2>
+      </div>
+
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-category="all">الكل</button>
+        <button class="filter-btn" data-category="qorshola">قرشلة</button>
+        <button class="filter-btn" data-category="kaak">كعك</button>
+        <button class="filter-btn" data-category="maamoul">معمول</button>
+        <button class="filter-btn" data-category="petitfour">بيتي فور</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- يتم تعبئة المنتجات تلقائياً بواسطة app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التواصل -->
+  <section id="contact" class="contact section">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">نحن دائماً في خدمتك</span>
+        <h2>تواصل معنا أو احجز طلبك</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <h4>العنوان</h4>
+              <p>جسر السويس، القاهرة، مصر</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+              <h4>رقم الهاتف</h4>
+              <a href="tel:01017336986" dir="ltr">010 17336986</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">💬</span>
+            <div>
+              <h4>واتساب الطلبات</h4>
+              <a href="https://wa.me/201080425729" target="_blank" dir="ltr">+20 10 80425729</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">✉️</span>
+            <div>
+              <h4>البريد الإلكتروني</h4>
+              <a href="mailto:ashraf_008@hotmail.com">ashraf_008@hotmail.com</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">⏰</span>
+            <div>
+              <h4>مواعيد العمل</h4>
+              <p>مفتوح دائماً (Always Open)</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="bookingForm">
+          <h3>حجز سريع / رسالة</h3>
+          <div class="form-group">
+            <label for="customerName">الاسم بالكامل</label>
+            <input type="text" id="customerName" placeholder="اكتب اسمك" required />
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">رقم الهاتف</label>
+            <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label for="orderDetails">تفاصيل الطلب أو الاستفسار</label>
+            <textarea id="orderDetails" rows="4" placeholder="مثال: 2 كيلو كعك سادة + 1 كيلو بيتي فور..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold full-width">إرسال عبر واتساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- التذييل Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <h3>مخبز الدهشان في مصر</h3>
+        <p>Al Dahshan Bakery — جسر السويس، القاهرة</p>
+      </div>
+      <p class="copyright">© <span id="year"></span> جميع الحقوق محفوظة لـ مخبز الدهشان.</p>
+    </div>
+  </footer>
+
+  <!-- سلة الطلبات الجانبية -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>سلة الطلبات</h3>
+      <button class="close-cart" id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">السلة فارغة حالياً.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>الإجمالي التقديري:</span>
+        <strong id="cartTotal">0 ج.م</strong>
+      </div>
+      <button class="btn btn-gold full-width" id="checkoutWhatsAppBtn">إتمام الطلب عبر واتساب</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
