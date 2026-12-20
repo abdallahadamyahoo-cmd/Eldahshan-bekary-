@@ -161,8 +161,32 @@ const closeLoginBtn = document.getElementById("closeLoginBtn");
 const loginOverlay = document.getElementById("loginOverlay");
 const loginForm = document.getElementById("loginForm");
 
-// عرض المنتجات
-function renderProducts(category = "all") {
+// أنيميشن الظهور مع السكرول
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+function initScrollReveal() {
+  const elements = document.querySelectorAll(
+    ".section-header, .feature-card, .product-card, .info-item, .contact-form"
+  );
+  elements.forEach((el, index) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${(index % 4) * 0.07}s`;
+    revealObserver.observe(el);
+  });
+}
+
+// عرض المنتجات مع الأنيميشن
+function renderProducts(category = "all", animateNow = false) {
   const filtered =
     category === "all"
       ? products
@@ -171,7 +195,7 @@ function renderProducts(category = "all") {
   productsGrid.innerHTML = filtered
     .map(
       (product) => `
-      <div class="product-card">
+      <div class="product-card reveal">
         <div class="product-visual">${product.icon}</div>
         <div class="product-body">
           <span class="product-tag">${product.categoryLabel}</span>
@@ -186,6 +210,16 @@ function renderProducts(category = "all") {
     `
     )
     .join("");
+
+  const cards = document.querySelectorAll("#productsGrid .product-card");
+  cards.forEach((card, index) => {
+    card.style.transitionDelay = `${(index % 4) * 0.06}s`;
+    if (animateNow) {
+      requestAnimationFrame(() => card.classList.add("visible"));
+    } else {
+      revealObserver.observe(card);
+    }
+  });
 }
 
 // الفلترة حسب التصنيف
@@ -193,7 +227,7 @@ filterTabs.addEventListener("click", (e) => {
   if (!e.target.classList.contains("filter-btn")) return;
   document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
   e.target.classList.add("active");
-  renderProducts(e.target.dataset.category);
+  renderProducts(e.target.dataset.category, true);
 });
 
 // إضافة منتج للسلة
@@ -327,7 +361,7 @@ document.querySelectorAll(".side-link").forEach((link) => {
       document.querySelectorAll(".filter-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.category === filter);
       });
-      renderProducts(filter);
+      renderProducts(filter, true);
     }
     closeSideMenu();
   });
@@ -361,3 +395,4 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // التشغيل الأولي
 renderProducts();
+initScrollReveal();
