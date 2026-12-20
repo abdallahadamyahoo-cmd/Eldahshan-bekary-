@@ -1,7 +1,7 @@
 // رقم واتساب مخبز الدهشان (بدون + أو مسافات)
 const WHATSAPP_NUMBER = "201080425729";
 
-// قائمة المنتجات (يمكنك تعديل الأسعار بسهولة من هنا)
+// قائمة المنتجات (يمكنك تعديل الأسعار أو إضافة أصناف بسهولة من هنا)
 const products = [
   {
     id: 1,
@@ -82,6 +82,56 @@ const products = [
     price: 300,
     unit: "كيلو",
     icon: "✨"
+  },
+  {
+    id: 9,
+    name: "مسخن فلسطيني رول",
+    category: "palestinian",
+    categoryLabel: "مخبوزات فلسطينية",
+    description: "رولات مسخن فلسطيني أصيل بالسماق وزيت الزيتون البكر.",
+    price: 240,
+    unit: "كيلو",
+    icon: "🌯"
+  },
+  {
+    id: 10,
+    name: "كعك القدس بالسمسم",
+    category: "palestinian",
+    categoryLabel: "مخبوزات فلسطينية",
+    description: "كعك القدس الشهير المغطى بالسمسم المحمص، طري ومقرمش.",
+    price: 150,
+    unit: "كيلو",
+    icon: "🥯"
+  },
+  {
+    id: 11,
+    name: "مناقيش زعتر فلسطيني",
+    category: "palestinian",
+    categoryLabel: "مخبوزات فلسطينية",
+    description: "مناقيش طازجة بالزعتر البلدي وزيت الزيتون الأصلي.",
+    price: 180,
+    unit: "كيلو",
+    icon: "🫓"
+  },
+  {
+    id: 12,
+    name: "كرواسون بالزبدة",
+    category: "bakery",
+    categoryLabel: "المخبوزات",
+    description: "كرواسون فرنسي مورق وهش محضر بالزبدة الطبيعية.",
+    price: 160,
+    unit: "كيلو",
+    icon: "🥐"
+  },
+  {
+    id: 13,
+    name: "باتيه بالجبنة",
+    category: "bakery",
+    categoryLabel: "المخبوزات",
+    description: "باتيه طازج محشو بالجبنة اللذيذة ومخبوز يومياً.",
+    price: 140,
+    unit: "كيلو",
+    icon: "🥖"
   }
 ];
 
@@ -99,8 +149,17 @@ const openCartBtn = document.getElementById("openCartBtn");
 const closeCartBtn = document.getElementById("closeCartBtn");
 const checkoutWhatsAppBtn = document.getElementById("checkoutWhatsAppBtn");
 const bookingForm = document.getElementById("bookingForm");
+
+// عناصر القائمة الجانبية (الـ 3 شرط)
 const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const sideMenu = document.getElementById("sideMenu");
+const sideMenuOverlay = document.getElementById("sideMenuOverlay");
+
+// عناصر نافذة تسجيل الدخول
+const openLoginBtn = document.getElementById("openLoginBtn");
+const closeLoginBtn = document.getElementById("closeLoginBtn");
+const loginOverlay = document.getElementById("loginOverlay");
+const loginForm = document.getElementById("loginForm");
 
 // عرض المنتجات
 function renderProducts(category = "all") {
@@ -244,13 +303,57 @@ bookingForm.addEventListener("submit", (e) => {
   bookingForm.reset();
 });
 
-// قائمة الموبايل
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+// ===== القائمة الجانبية + أنيميشن الـ 3 شرط =====
+function toggleSideMenu() {
+  const isOpen = sideMenu.classList.toggle("open");
+  sideMenuOverlay.classList.toggle("open", isOpen);
+  menuToggle.classList.toggle("active", isOpen);
+}
+
+function closeSideMenu() {
+  sideMenu.classList.remove("open");
+  sideMenuOverlay.classList.remove("open");
+  menuToggle.classList.remove("active");
+}
+
+menuToggle.addEventListener("click", toggleSideMenu);
+sideMenuOverlay.addEventListener("click", closeSideMenu);
+
+// لما تدوس على أي لينك جوه القايمة الجانبية
+document.querySelectorAll(".side-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    const filter = link.dataset.filter;
+    if (filter) {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === filter);
+      });
+      renderProducts(filter);
+    }
+    closeSideMenu();
+  });
 });
 
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => navLinks.classList.remove("active"));
+// ===== نافذة تسجيل الدخول =====
+openLoginBtn.addEventListener("click", () => {
+  closeSideMenu();
+  loginOverlay.classList.add("open");
+});
+
+closeLoginBtn.addEventListener("click", () => {
+  loginOverlay.classList.remove("open");
+});
+
+loginOverlay.addEventListener("click", (e) => {
+  if (e.target === loginOverlay) {
+    loginOverlay.classList.remove("open");
+  }
+});
+
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  alert("تم تسجيل الدخول بنجاح! أهلاً بك في مخبز الدهشان 💛");
+  loginOverlay.classList.remove("open");
+  loginForm.reset();
 });
 
 // سنة الحقوق
