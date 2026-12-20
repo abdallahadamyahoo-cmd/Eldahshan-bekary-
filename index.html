@@ -42,7 +42,12 @@
           <span>🛒</span>
           <span class="cart-count" id="cartCount">0</span>
         </button>
-        <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+        <!-- زرار الـ 3 شرط بالأنيميشن -->
+        <button class="hamburger" id="menuToggle" aria-label="القائمة">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -55,7 +60,7 @@
       <h1>أصالة الطعم الذهبي في<br /><span>مخبز الدهشان في مصر</span></h1>
       <p>
         متخصصون في إنتاج أجود أنواع <strong>القرشلة، الكعك، المعمول، والبيتي فور</strong>
-        بوصفاتنا الفاخرة وجودة لا تُضاهى. اطلب الآن واستمتع بخدمة التوصيل السريع حتى باب بيتك.
+        بالإضافة إلى المخبوزات الفلسطينية الفاخرة. اطلب الآن واستمتع بخدمة التوصيل السريع حتى باب بيتك.
       </p>
       <div class="hero-buttons">
         <a href="#products" class="btn btn-gold">تصفح المنتجات</a>
@@ -76,7 +81,7 @@
         <div class="feature-card">
           <div class="feature-icon">🥐</div>
           <h3>تخصص وجودة فاخرة</h3>
-          <p>أجود أنواع القرشلة، الكعك، المعمول، والبيتي فور تُحضّر يومياً طازجة بأفضل الخامات.</p>
+          <p>أجود أنواع القرشلة، الكعك، المعمول، البيتي فور، والمخبوزات الفلسطينية تُحضّر يومياً طازجة.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">🕒</div>
@@ -102,6 +107,8 @@
 
       <div class="filter-tabs" id="filterTabs">
         <button class="filter-btn active" data-category="all">الكل</button>
+        <button class="filter-btn" data-category="palestinian">مخبوزات فلسطينية</button>
+        <button class="filter-btn" data-category="bakery">المخبوزات</button>
         <button class="filter-btn" data-category="qorshola">قرشلة</button>
         <button class="filter-btn" data-category="kaak">كعك</button>
         <button class="filter-btn" data-category="maamoul">معمول</button>
@@ -195,6 +202,46 @@
       <p class="copyright">© <span id="year"></span> جميع الحقوق محفوظة لـ مخبز الدهشان.</p>
     </div>
   </footer>
+
+  <!-- القائمة الجانبية (الـ 3 شرط) -->
+  <div class="side-menu-overlay" id="sideMenuOverlay"></div>
+  <aside class="side-menu" id="sideMenu">
+    <div class="side-menu-header">
+      <h3>أقسام مخبز الدهشان</h3>
+    </div>
+
+    <div class="side-menu-links">
+      <a href="#home" class="side-link">الرئيسية</a>
+      <a href="#products" class="side-link" data-filter="palestinian">مخبوزات فلسطينية</a>
+      <a href="#products" class="side-link" data-filter="bakery">المخبوزات</a>
+      <a href="#features" class="side-link">مميزاتنا</a>
+      <a href="#contact" class="side-link">تواصل معنا</a>
+    </div>
+
+    <div class="side-menu-footer">
+      <button class="btn btn-gold full-width" id="openLoginBtn">تسجيل الدخول</button>
+    </div>
+  </aside>
+
+  <!-- نافذة تسجيل الدخول (Modal) -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-modal">
+      <button class="close-login" id="closeLoginBtn">✕</button>
+      <h3>تسجيل الدخول</h3>
+      <p>أهلاً بك في مخبز الدهشان في مصر</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginPhone">رقم الهاتف أو البريد الإلكتروني</label>
+          <input type="text" id="loginPhone" placeholder="01xxxxxxxxx" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-gold full-width">دخول</button>
+      </form>
+    </div>
+  </div>
 
   <!-- سلة الطلبات الجانبية -->
   <div class="cart-overlay" id="cartOverlay"></div>
