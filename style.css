@@ -111,7 +111,7 @@ body {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 .cart-btn {
@@ -146,13 +146,42 @@ body {
   justify-content: center;
 }
 
-.menu-toggle {
-  display: none;
-  background: none;
+/* أنيميشن الـ 3 شرط لـ X */
+.hamburger {
+  width: 34px;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
   border: none;
-  font-size: 1.6rem;
-  color: var(--gold-dark);
   cursor: pointer;
+  padding: 2px;
+  z-index: 1300;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3.5px;
+  background-color: var(--gold-dark);
+  border-radius: 4px;
+  transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+              opacity 0.25s ease;
+  transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
 }
 
 /* الأزرار */
@@ -540,6 +569,149 @@ body {
   color: #b5a98e;
 }
 
+/* القائمة الجانبية (Drawer) */
+.side-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.side-menu-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 290px;
+  max-width: 82vw;
+  height: 100%;
+  background: var(--white);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+  transition: right 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  border-left: 2px solid var(--border-color);
+}
+
+.side-menu.open {
+  right: 0;
+}
+
+.side-menu-header {
+  padding: 24px 20px;
+  background: var(--gold-soft);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.side-menu-header h3 {
+  color: var(--gold-dark);
+  font-size: 1.15rem;
+}
+
+.side-menu-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.side-link {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 12px 16px;
+  border-radius: 12px;
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.side-link:hover {
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+  transform: translateX(-6px);
+}
+
+.side-menu-footer {
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+  background: var(--off-white);
+}
+
+/* نافذة تسجيل الدخول */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.login-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.login-modal {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 32px 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  transform: scale(0.92);
+  transition: transform 0.3s ease;
+}
+
+.login-overlay.open .login-modal {
+  transform: scale(1);
+}
+
+.login-modal h3 {
+  color: var(--gold-dark);
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.login-modal p {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 22px;
+}
+
+.close-login {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
 /* السلة الجانبية */
 .cart-overlay {
   position: fixed;
@@ -664,23 +836,6 @@ body {
 @media (max-width: 820px) {
   .nav-links {
     display: none;
-    position: absolute;
-    top: 78px;
-    right: 0;
-    left: 0;
-    background: var(--white);
-    flex-direction: column;
-    padding: 20px;
-    border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .menu-toggle {
-    display: block;
   }
 
   .contact-grid {
